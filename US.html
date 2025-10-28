@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quando te dei voz de prisão? 💞👮‍♂️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ffe6f0);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Fundo estilo “cela de amor” */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0 2px, transparent 2px 20px),
+                        repeating-linear-gradient(90deg, rgba(0,0,0,0.03) 0 2px, transparent 2px 20px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3em;
+      color: #ff4d88;
+      margin-bottom: 10px;
+      z-index: 1;
+    }
+
+    #contador {
+      font-size: 1.8em;
+      color: #ff3366;
+      font-weight: 500;
+      white-space: pre-line;
+      z-index: 1;
+    }
+
+    button {
+      background-color: #ff4d88;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 25px;
+      font-size: 1em;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 4px 10px rgba(255, 77, 136, 0.3);
+      z-index: 1;
+    }
+
+    button:hover {
+      background-color: #ff1a66;
+      transform: scale(1.05);
+    }
+
+    .heart, .foto {
+      position: absolute;
+      opacity: 0.8;
+    }
+
+    .foto {
+      border-radius: 50%;
+      object-fit: cover;
+      width: 145px;
+      height: 145px;
+      box-shadow: 0 0 20px rgba(255, 77, 136, 0.5);
+      animation: floatFoto 12s ease-in-out;
+      z-index: 0;
+    }
+
+    .heart {
+      font-size: 30px;
+      animation: floatHeart 6s ease-in-out;
+      z-index: 0;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      30% { opacity: 1; }
+      50% { transform: translateY(-120px) scale(1.2); opacity: 1; }
+      100% { transform: translateY(-240px) scale(0.8); opacity: 0; }
+    }
+
+    @keyframes floatFoto {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      30% { opacity: 1; }
+      50% { transform: translateY(-150px) rotate(10deg); opacity: 1; }
+      100% { transform: translateY(-300px) rotate(-10deg); opacity: 0; }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.9em;
+      color: #b30047;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>♥️ Quando te dei voz de prisão? 👮‍♂️💞</h1>
+  <p id="contador"></p>
+  <button id="botaoMusica">🎵 Nossa música</button>
+  <footer>Com amor, do seu namorado 💌</footer>
+
+  <script>
+    const dataInicio = new Date("2025-10-16");
+    const musicaLink = "https://open.spotify.com/track/1UVquahdeg6mRYDTHFKRx0?si=N5nvK-uKR6iVtrOZFIhPcg";
+
+    // TODOS os 19 links de fotos
+    const fotos = [
+      "https://i.imgur.com/ABQZF0M.jpeg",
+      "https://i.imgur.com/jXtxoPE.jpeg",
+      "https://i.imgur.com/eRsSLHJ.jpeg",
+      "https://i.imgur.com/Mx7PrCQ.jpeg",
+      "https://i.imgur.com/YfOu4E8.jpeg",
+      "https://i.imgur.com/dIqHsH3.jpeg",
+      "https://i.imgur.com/Yo9baZJ.jpeg",
+      "https://i.imgur.com/a4IQkid.jpeg",
+      "https://i.imgur.com/zRE7Fbq.jpeg",
+      "https://i.imgur.com/RkZjNk7.jpeg",
+      "https://i.imgur.com/8abgWbe.jpeg",
+      "https://i.imgur.com/IFAPZEr.jpeg",
+      "https://i.imgur.com/kIgkeZk.jpeg",
+      "https://i.imgur.com/WOO8Ruj.jpeg",
+      "https://i.imgur.com/TzyAhEe.jpeg",
+      "https://i.imgur.com/NCjWxdv.jpeg",
+      "https://i.imgur.com/NCjWxdv.jpeg",
+      "https://i.imgur.com/Xpmzt2f.jpeg",
+      "https://i.imgur.com/hOqFFG4.jpeg"
+    ];
+
+    function atualizarContador() {
+      const hoje = new Date();
+      let anos = hoje.getFullYear() - dataInicio.getFullYear();
+      let meses = hoje.getMonth() - dataInicio.getMonth();
+      let dias = hoje.getDate() - dataInicio.getDate();
+
+      if (dias < 0) { meses--; dias += new Date(hoje.getFullYear(), hoje.getMonth(), 0).getDate(); }
+      if (meses < 0) { anos--; meses += 12; }
+
+      const totalDias = Math.floor((hoje - dataInicio) / (1000*60*60*24));
+      let texto = `Estamos juntos há ${totalDias} dias 💍`;
+      if (anos>0 || meses>0) { texto += `\n(${anos>0?anos+" ano(s), ":""}${meses} mês(es) e ${dias} dia(s))`; }
+      document.getElementById("contador").innerText = texto;
+    }
+
+    atualizarContador();
+
+    // 💓 Corações/algemas flutuantes
+    function criarCoracao() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '♥️🔒'; // algema + coração
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.fontSize = Math.random()*20 + 25 + 'px';
+      heart.style.animationDuration = Math.random()*3 + 4 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(criarCoracao, 700);
+
+    // 💕 Fotos flutuantes
+    function criarFoto() {
+      const img = document.createElement('img');
+      img.classList.add('foto');
+      img.src = fotos[Math.floor(Math.random()*fotos.length)];
+      img.style.left = Math.random()*100 + 'vw';
+      img.style.animationDuration = (Math.random()*5 + 10)+'s';
+      document.body.appendChild(img);
+      setTimeout(() => img.remove(), 12000);
+    }
+
+    setInterval(criarFoto, 4000);
+
+    // 🎶 Botão da música
+    document.getElementById("botaoMusica").addEventListener("click", () => {
+      window.open(musicaLink,"_blank");
+    });
+  </script>
+</body>
+</html>
